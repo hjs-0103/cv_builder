@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV - {{ user_profile.user_name }}</title>
+    <style>
+      body {
+        background-color: #ffffff;
+        font-family: Arial, sans-serif;
+        color: #333;
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 0;
+        padding: 0 20px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .header h1 {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+      .header p {
+        font-size: 14px;
+        color: #555;
+        margin: 0;
+      }
+      .section {
+        margin-bottom: 15px;
+      }
+      .section h2 {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: #222;
+      }
+      .section p {
+        margin: 2px 0;
+      }
+      .bold {
+        font-weight: bold;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #bbb;
+        margin: 15px 0;
+      }
+      .skills {
+        font-size: 14px;
+        font-weight: normal;
+      }
+      .no-print {
+        text-align: center;
+        margin-top: 20px;
+      }
+      .btn {
+        background-color: #2563eb;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 4px;
+        text-decoration: none;
+        margin: 4px;
+        display: inline-block;
+      }
+      .btn-gray {
+        background-color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Section -->
+    <div class="header">
+      <h1>{{ user_profile.user_name }}</h1>
+      <p>
+        {{ user_profile.user_email }}
+        <!---->
+        {% if user_profile.user_phone %} | {{ user_profile.user_phone }}
+        <!---->
+        {% endif %}
+      </p>
+    </div>
+
+    <hr />
+
+    <!-- Education Section -->
+    <div class="section">
+      <h2>Education</h2>
+      <p><span class="bold">Degree:</span> {{ user_profile.user_degree }}</p>
+      <p><span class="bold">School:</span> {{ user_profile.user_school }}</p>
+      <p><span class="bold">University:</span> {{ user_profile.user_university }}</p>
+    </div>
+
+    <hr />
+
+    <!-- Summary Section -->
+    <div class="section">
+      <h2>Professional Summary</h2>
+      <p>{{ user_profile.user_summary|linebreaksbr }}</p>
+    </div>
+
+    <hr />
+
+    <!-- Work Experience Section -->
+    <div class="section">
+      <h2>Work Experience</h2>
+      <p>{{ user_profile.user_previous_work|linebreaksbr }}</p>
+    </div>
+
+    <hr />
+
+    <!-- Skills Section -->
+    <div class="section">
+      <h2>Skills</h2>
+      <p class="skills">{{ user_profile.user_skills }}</p>
+    </div>
+  </body>
+</html>
