@@ -1,1 +1,1 @@
-web: gunicorn CV_builder.wsgi:application
+web: gunicorn CV_builder.CV_builder.wsgi:application
